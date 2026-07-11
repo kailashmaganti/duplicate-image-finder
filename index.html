@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find duplicate and visually similar images privately in your browser." />
+    <title>Clarity — Duplicate Image Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Clarity home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>clarity</span>
+        </a>
+        <div class="privacy-note"><span class="privacy-dot"></span> Your images never leave this device</div>
+      </nav>
+
+      <section class="hero" id="top">
+        <span class="hero-orb hero-orb-one" aria-hidden="true"></span>
+        <span class="hero-orb hero-orb-two" aria-hidden="true"></span>
+        <p class="eyebrow">IMAGE ORGANIZATION, SIMPLIFIED</p>
+        <h1>Find the photos that<br /><em>look the same.</em></h1>
+        <p class="hero-copy">Upload a batch and discover exact duplicates or visually similar images in seconds. Everything is analysed privately in your browser.</p>
+      </section>
+
+      <section class="workspace" aria-label="Duplicate image finder">
+        <div class="upload-card" id="drop-zone" tabindex="0" role="button" aria-label="Upload images">
+          <input id="file-input" type="file" accept="image/*" multiple hidden />
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          </div>
+          <div class="mini-gallery" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2>Drop your images here</h2>
+          <p>or <button class="text-button" id="browse-button" type="button">browse from your computer</button></p>
+          <small>JPG, PNG, WEBP and GIF supported</small>
+        </div>
+
+        <div class="toolbar hidden" id="toolbar">
+          <div><strong id="image-count">0 images</strong><span id="status-text">Ready to compare</span></div>
+          <div class="toolbar-actions">
+            <label class="threshold-control">Match threshold <output id="threshold-output">80%</output>
+              <input id="threshold" type="range" min="50" max="100" value="80" />
+            </label>
+            <button class="secondary-button" id="reset-button" type="button">Clear all</button>
+            <button class="primary-button" id="analyze-button" type="button">Find matches <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="progress-panel hidden" id="progress-panel" aria-live="polite">
+          <div class="progress-heading"><span id="progress-text">Preparing images…</span><span id="progress-percent">0%</span></div>
+          <div class="progress-track"><div class="progress-value" id="progress-value"></div></div>
+        </div>
+
+        <section class="results hidden" id="results" aria-live="polite">
+          <div class="results-heading">
+            <div><p class="eyebrow">RESULTS</p><h2 id="results-title">Matches found</h2></div>
+            <p id="results-summary"></p>
+          </div>
+          <div class="match-list" id="match-list"></div>
+          <div class="empty-state hidden" id="empty-state">
+            <div class="empty-icon">✓</div>
+            <h3>No similar images found</h3>
+            <p>Try lowering the match threshold to include more visual variations.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="how-it-works">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <div class="steps">
+          <article><span>01</span><h3>Upload a batch</h3><p>Select images from a folder, a photo shoot, or your downloads.</p></article>
+          <article><span>02</span><h3>We compare pixels</h3><p>Perceptual hashes identify images that look alike, even after resizing.</p></article>
+          <article><span>03</span><h3>Review matches</h3><p>See related photos side by side and decide what to keep.</p></article>
+        </div>
+      </section>
+    </main>
+    <template id="match-template">
+      <article class="match-card">
+        <div class="match-images"></div>
+        <div class="match-meta"><div><p class="match-label">POSSIBLE MATCH</p><h3></h3><p class="match-detail"></p></div><div class="score"><strong></strong><span>similar</span></div></div>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
